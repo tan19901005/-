@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     MYSQL_HOST: str = "localhost"
     MYSQL_PORT: int = 3306
     MYSQL_USER: str = "root"
-    MYSQL_PASSWORD: str = "123456"
+    MYSQL_PASSWORD: str  # Required from environment or local .env
     MYSQL_DATABASE: str = "warmcircle"
     
     # Redis配置
@@ -23,14 +23,14 @@ class Settings(BaseSettings):
     REDIS_DB: int = 0
     
     # JWT配置
-    SECRET_KEY: str = "your-secret-key-change-in-production"
+    SECRET_KEY: str  # Required high-entropy JWT secret; never reuse public defaults
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7天
     
     # 豆包AI配置（火山引擎方舟 v3，兼容 OpenAI 格式）
     # API Key 形如 ark-xxxxxxxx，对应"火山引擎-方舟平台-API Key 管理"
     # 模型 ID 取自 https://www.volcengine.com/docs/82379/1330310
-    ARK_API_KEY: str = "ark-c3409235-6b79-4db3-935b-3eb989211a26-a0ada"
+    ARK_API_KEY: str = ""  # Configure privately; model service is not publicly available
     ARK_BASE_URL: str = "https://ark.cn-beijing.volces.com/api/v3"
     ARK_MODEL: str = "doubao-1-5-pro-256k-250115"
 
