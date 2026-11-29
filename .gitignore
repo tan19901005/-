@@ -49,9 +49,14 @@ logs/
 *.db-journal
 
 # 6. 其他常见敏感/大文件
-*.pem       # 私钥文件
-*.key       # 密钥文件
+# 私钥文件
+*.pem
+# 密钥文件
+*.key
 *.p12
 *.pfx
 *.cer
 *.crt
+# Python generated caches
+__pycache__/
+*.py[cod]
